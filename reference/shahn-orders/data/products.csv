@@ -1,0 +1,11 @@
+sku,name,category,pricePiastres,stock
+SH-101,Silicone Case iPhone 15,CASES,25000,20
+SH-102,Leather Case Galaxy S24,CASES,45000,8
+SH-103,Clear Case Redmi Note 13,CASES,15000,15
+SH-201,20W USB-C Charger,CHARGERS,55000,10
+SH-202,65W GaN Charger,CHARGERS,120000,4
+SH-203,Dual USB Car Charger,CHARGERS,30000,6
+SH-301,Wireless Earbuds,AUDIO,180000,5
+SH-302,Wired Earphones,AUDIO,20000,12
+SH-401,USB-C Cable 1m,CABLES,9000,30
+SH-402,Lightning Cable 2m,CABLES,14000,10
