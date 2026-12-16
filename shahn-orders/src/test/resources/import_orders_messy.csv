@@ -1,0 +1,9 @@
+orderId,customerPhone,customerName,sku,quantity,status
+SO-1,01012345678,Aya Hassan,SH-101,2,DELIVERED
+
+SO-2, 01234567890 ,Mona  Adel , SH-401 , 2 , paid
+SO-3,01198765432,Omar Khaled,SH-101,two,NEW
+   
+SO-4,01555443322,Youssef Samir,SH-202,3,CANCELLED
+SO-1,01012345678,Aya Hassan,SH-401,1,NEW
+SO-5,01066778899,Nour El Din,SH-202,1,SHIPPED
