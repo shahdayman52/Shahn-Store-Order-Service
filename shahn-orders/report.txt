@@ -1,0 +1,42 @@
+=== Shahn Store: day import ===
+Imported 29 orders, skipped 10 lines
+
+Problems:
+  line 11: Quantity is not a number: two
+  line 12: Unknown product: SH-999
+  line 14: Duplicate order id: SO-1007
+  line 15: Phone must be 11 digits: 0101234567
+  line 17: Out of stock: SH-202 wants 2, 1 left
+  line 20: Quantity must be positive: 0
+  line 23: Expected 6 fields but got 5
+  line 24: Unknown status: RETURNED
+  line 29: Out of stock: SH-301 wants 3, 2 left
+  line 33: Duplicate order id: SO-1021
+
+=== Day report ===
+Revenue by category:
+  CASES      EGP 3,600.00
+  CHARGERS   EGP 7,600.00
+  AUDIO      EGP 6,400.00
+  CABLES     EGP 1,470.00
+  Total      EGP 19,070.00
+
+Top 3 customers:
+  1. Omar Khaled (01198765432)  EGP 4,400.00
+  2. Nour El Din (01066778899)  EGP 3,900.00
+  3. Mona Adel (01234567890)  EGP 3,030.00
+
+Open orders: 16 (first SO-1002, last SO-1037)
+Customers today: 9
+
+=== Stock left ===
+  SH-101  14
+  SH-102  3
+  SH-103  13
+  SH-201  6
+  SH-202  0
+  SH-203  4
+  SH-301  1
+  SH-302  6
+  SH-401  20
+  SH-402  4
