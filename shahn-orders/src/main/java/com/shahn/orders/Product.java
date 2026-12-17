@@ -3,12 +3,8 @@ package com.shahn.orders;
 /**
  * A product on the shelf; price in long piastres. Owner: Ziad.
  */
+public record Product(String sku, String name, Category category, long pricePiastres, int stock) {
 
-
-public record Product(String sku, String name, Category category, long pricePiastres,
-                      int stock) {//record is the same as a class with a private final fields
-
-    //product validations
     public Product {
         if (sku == null || sku.isBlank()) throw new IllegalArgumentException("Sku must not be blank");
         if (name == null || name.isBlank()) throw new IllegalArgumentException("Name must not be blank");

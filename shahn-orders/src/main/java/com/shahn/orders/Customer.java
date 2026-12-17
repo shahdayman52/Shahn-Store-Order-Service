@@ -12,10 +12,8 @@ public record Customer(String phone, String name) {
 
     @Override
     public boolean equals(Object o) {
-        // (this) keyword is the actuall obj of customer who called the equals
         if (this == o) return true;
-        if (!(o instanceof Customer other))// not a Customer -> not equal; else use it as `other`
-            return false;
+        if (!(o instanceof Customer other)) return false;
         return phone.equals(other.phone);
     }
 

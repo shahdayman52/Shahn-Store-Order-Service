@@ -17,9 +17,6 @@ public class OrderImporter {
 
     private final Repository<String, Product> products;
     private final Inventory inventory;
-    private final Repository<String, Order> orders = new Repository<>(Order::id);
-    // Ids already imported. A Set answers "seen before?" in one step, without scanning the orders.
-    private final Set<String> importedIds = new HashSet<>();
 
     public OrderImporter(Repository<String, Product> products, Inventory inventory) {
         this.products = products;
@@ -72,6 +69,10 @@ public class OrderImporter {
      * The caller owns the reader and closes it (the Path overload does it with try-with-resources).
      */
     public ImportResult importOrders(BufferedReader reader) throws IOException {
+        // Fresh state for every import, so calling importOrders twice never mixes two files
+        Repository<String, Order> orders = new Repository<>(Order::id);
+        // Ids already imported. A Set answers "seen before?" in one step, without scanning the orders.
+        Set<String> importedIds = new HashSet<>();
         List<String> problems = new ArrayList<>(); // ArrayList keeps the problems in file order
         int lineNumber = 0; // counts EVERY physical line, so "line N" matches the file in an editor
         String line;
@@ -82,7 +83,7 @@ public class OrderImporter {
             }
             // The try/catch is INSIDE the loop: a bad line is recorded and the next line still runs.
             try {
-                importLine(line);
+                importLine(line, orders, importedIds);
             } catch (IllegalArgumentException | OutOfStockException e) {
                 problems.add("line " + lineNumber + ": " + e.getMessage());
             }
@@ -91,7 +92,8 @@ public class OrderImporter {
     }
 
     /** Turns one line into an order and takes its stock, or throws the reason the line is skipped. */
-    private void importLine(String line) throws OutOfStockException {
+    private void importLine(String line, Repository<String, Order> orders, Set<String> importedIds)
+            throws OutOfStockException {
         // -1 keeps empty trailing fields, so "a,b,c,d,e," counts as 6 fields, not 5
         String[] parts = line.split(",", -1);
         if (parts.length != ORDER_FIELDS) {
