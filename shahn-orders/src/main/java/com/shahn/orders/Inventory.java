@@ -1,7 +1,7 @@
 package com.shahn.orders;
 
 /**
- * Stock per sku on top of the product repository (plan.md 3.6). Owner: Roqaya.
+ * Stock per sku on top of the product repository. Owner: Roqaya.
  */
 public class Inventory {
 

@@ -3,7 +3,7 @@ package com.shahn.orders;
 import java.util.List;
 import java.util.Locale;
 
-/** Order statuses and the allowed moves between them (plan.md 3.5). Owner: Haidy. */
+/** Order statuses and the allowed moves between them. Owner: Haidy. */
 public enum OrderStatus {
     NEW, PAID, SHIPPED, DELIVERED, CANCELLED;
 

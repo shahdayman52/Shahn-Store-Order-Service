@@ -2,7 +2,7 @@ package com.shahn.orders;
 
 /**
  * Unchecked: thrown on an illegal status move, e.g. "Cannot move SO-1001 from DELIVERED to PAID".
- * Owner: Haidy (plan.md 3.5).
+ * Owner: Haidy.
  */
 public class InvalidTransitionException extends RuntimeException {
     private final String orderId;

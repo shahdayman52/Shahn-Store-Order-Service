@@ -7,7 +7,7 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.function.Function;
 
-/** Generic in-memory repository backed by a LinkedHashMap (plan.md 3.6). Owner: Roqaya. */
+/** Generic in-memory repository backed by a LinkedHashMap. Owner: Roqaya. */
 public class Repository<ID, T> {
 
     private final Function<T, ID> idOf;

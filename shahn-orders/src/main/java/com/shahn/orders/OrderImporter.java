@@ -9,7 +9,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-/** Imports the day's orders, skipping bad lines with a reason (plan.md 3.7). Owner: Karim. */
+/** Imports the day's orders, skipping bad lines with a reason. Owner: Karim. */
 public class OrderImporter {
 
     private static final int ORDER_FIELDS = 6;

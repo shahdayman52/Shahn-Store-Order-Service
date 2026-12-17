@@ -2,7 +2,7 @@ package com.shahn.orders;
 
 import java.util.Locale;
 
-/** Formats long piastres for printing, e.g. 123450 -> "EGP 1,234.50" (plan.md 3.8). Owner: Shahd. */
+/** Formats long piastres for printing, e.g. 123450 -> "EGP 1,234.50". Owner: Shahd. */
 public final class Money {
 
     private Money() {
