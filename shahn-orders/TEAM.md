@@ -12,4 +12,6 @@ Shahn Store Order Service, Sprint 2 team project.
 | Sherif | Builder: day report | `DayReport`, `CustomerSpend`, `DayReportTest` and its test files |
 | Mohraeel | Test lead | Test plan, `OrderImporterTest` and its test files, reviews every PR |
 
+Team size: 7 members, as formed by the coach.
+
 Every member can explain every class in the demo.

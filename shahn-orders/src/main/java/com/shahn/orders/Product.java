@@ -13,7 +13,6 @@ public record Product(String sku, String name, Category category, long pricePias
         if (stock < 0) throw new IllegalArgumentException("Stock must not be negative: " + stock);
     }
 
-
     public Product withStock(int newStock) {
         // Returns a new Product with the given stock; the constructor checks it again.
         return new Product(sku, name, category, pricePiastres, newStock);

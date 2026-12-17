@@ -1,6 +1,7 @@
 package com.shahn.orders;
 
 import java.util.List;
+import java.util.Locale;
 
 /** Order statuses and the allowed moves between them (plan.md 3.5). Owner: Haidy. */
 public enum OrderStatus {
@@ -55,7 +56,7 @@ public enum OrderStatus {
         }
         String trimmed = raw.trim();
         try {
-            return valueOf(trimmed.toUpperCase(java.util.Locale.ROOT));
+            return valueOf(trimmed.toUpperCase(Locale.ROOT));
         } catch (IllegalArgumentException exception) {
             throw new IllegalArgumentException("Unknown status: " + trimmed);
         }

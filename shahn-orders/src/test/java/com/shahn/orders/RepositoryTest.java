@@ -8,7 +8,7 @@ import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-public class RepositoryTest {
+class RepositoryTest {
     private record Item(String id, String label) {
     }
 
@@ -45,7 +45,6 @@ public class RepositoryTest {
 
         assertEquals(1, repository.count());
         assertEquals("new", repository.findById("A").orElseThrow().label());
-
     }
 
     @Test

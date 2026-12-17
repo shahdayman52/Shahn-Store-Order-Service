@@ -2,6 +2,7 @@ package com.shahn.orders;
 
 import java.util.ArrayDeque;
 import java.util.Comparator;
+import java.util.Deque;
 import java.util.EnumMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
@@ -18,7 +19,7 @@ public class DayReport {
 
     private final EnumMap<Category, Long> revenue = new EnumMap<>(Category.class);
     private final Map<Customer, Long> spendByCustomer = new LinkedHashMap<>();
-    private final ArrayDeque<Order> open = new ArrayDeque<>();
+    private final Deque<Order> open = new ArrayDeque<>();
     private final Set<Customer> customers = new HashSet<>();
 
     public DayReport(List<Order> orders, Repository<String, Product> products) {

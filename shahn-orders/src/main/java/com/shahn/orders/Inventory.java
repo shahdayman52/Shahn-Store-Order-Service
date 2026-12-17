@@ -30,7 +30,6 @@ public class Inventory {
     }
 
     public int stockOf(String sku) {
-
         return find(sku).stock();
     }
 
@@ -38,5 +37,4 @@ public class Inventory {
         return products.findById(sku)
                 .orElseThrow(() -> new IllegalArgumentException("Unknown product: " + sku));
     }
-
 }

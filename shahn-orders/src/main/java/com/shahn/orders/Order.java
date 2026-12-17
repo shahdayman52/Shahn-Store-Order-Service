@@ -3,7 +3,6 @@ package com.shahn.orders;
 /**
  * One order of one product; total in long piastres. Owner: Ziad.
  */
-
 public record Order(String id, Customer customer, String sku, int quantity, OrderStatus status, long totalPiastres) {
 
     public Order {
@@ -19,8 +18,8 @@ public record Order(String id, Customer customer, String sku, int quantity, Orde
      * New order in status NEW, total = product.pricePiastres() * quantity.
      */
     public static Order create(String id, Customer customer, Product product, int quantity) {
-
-        return new Order(id, customer, product.sku(), quantity, OrderStatus.NEW, product.pricePiastres() * quantity);
+        long total = Math.multiplyExact(product.pricePiastres(), quantity);
+        return new Order(id, customer, product.sku(), quantity, OrderStatus.NEW, total);
     }
 
     public Order moveTo(OrderStatus target) {

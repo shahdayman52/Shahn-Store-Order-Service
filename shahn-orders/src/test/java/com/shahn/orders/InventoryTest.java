@@ -5,7 +5,7 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-public class InventoryTest {
+class InventoryTest {
 
     private Repository<String, Product> products;
     private Inventory inventory;
@@ -16,7 +16,6 @@ public class InventoryTest {
         products.save(new Product("SH-202", "Fast Charger", Category.CHARGERS, 120000, 4));
         products.save(new Product("SH-101", "Phone Case", Category.CASES, 30000, 20));
         inventory = new Inventory(products);
-
     }
 
     // ---- the stock boundary ----
@@ -119,6 +118,4 @@ public class InventoryTest {
 
         assertEquals("Quantity must be positive: -3", e.getMessage());
     }
-
-
 }

@@ -18,12 +18,10 @@ public class OutOfStockException extends Exception {
     }
 
     public String getSku() {
-
         return sku;
     }
 
     public int getWanted() {
-
         return wanted;
     }
 
