@@ -2,23 +2,32 @@ package com.shahn.orders;
 
 /**
  * Checked: the shelf does not hold enough, e.g. "Out of stock: SH-202 wants 2, 1 left".
- * Owner: Roqaya. TODO Roqaya: build the message and store the fields (plan.md 3.6).
+ * Owner: Roqaya.
  */
 public class OutOfStockException extends Exception {
 
+    private final String sku;
+    private final int wanted;
+    private final int left;
+
     public OutOfStockException(String sku, int wanted, int left) {
-        super("TODO Roqaya");
+        super("Out of stock: " + sku + " wants " + wanted + ", " + left + " left");
+        this.sku = sku;
+        this.wanted = wanted;
+        this.left = left;
     }
 
     public String getSku() {
-        throw new UnsupportedOperationException("TODO Roqaya");
+
+        return sku;
     }
 
     public int getWanted() {
-        throw new UnsupportedOperationException("TODO Roqaya");
+
+        return wanted;
     }
 
     public int getLeft() {
-        throw new UnsupportedOperationException("TODO Roqaya");
+        return left;
     }
 }
