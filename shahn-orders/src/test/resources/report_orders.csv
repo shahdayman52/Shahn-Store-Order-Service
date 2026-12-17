@@ -1,0 +1,7 @@
+orderId,customerPhone,customerName,sku,quantity,status
+R-1,01112345678,Omar Khaled,SH-201,1,PAID
+R-2,01012345678,Aya Hassan,SH-101,1,SHIPPED
+R-3,01012345678,aya hassan,SH-101,2,DELIVERED
+R-4,01212345678,Mona Adel,SH-201,1,PAID
+R-5,01312345678,Nour Ahmed,SH-301,1,NEW
+R-6,01412345678,Hana Ibrahim,SH-301,1,CANCELLED
