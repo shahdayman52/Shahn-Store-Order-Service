@@ -8,31 +8,56 @@ public enum OrderStatus {
 
     /** True when the rules allow this -> target. */
     public boolean canMoveTo(OrderStatus target) {
-        throw new UnsupportedOperationException("TODO Haidy");
+        if (target == null) {
+            return false;
+        }
+        return switch (this) {
+            case NEW -> target == PAID || target == CANCELLED;
+            case PAID -> target == SHIPPED || target == CANCELLED;
+            case SHIPPED -> target == DELIVERED;
+            case DELIVERED, CANCELLED -> false;
+        };
     }
 
     /** Returns target if allowed, otherwise throws InvalidTransitionException(orderId, this, target). */
     public OrderStatus moveTo(String orderId, OrderStatus target) {
-        throw new UnsupportedOperationException("TODO Haidy");
+        if (!canMoveTo(target)) {
+            throw new InvalidTransitionException(orderId, this, target);
+        }
+        return target;
     }
 
     /** Steps an imported order takes after NEW to reach this status. */
     public List<OrderStatus> stepsFromNew() {
-        throw new UnsupportedOperationException("TODO Haidy");
+        return switch (this) {
+            case NEW -> List.of();
+            case PAID -> List.of(PAID);
+            case SHIPPED -> List.of(PAID, SHIPPED);
+            case DELIVERED -> List.of(PAID, SHIPPED, DELIVERED);
+            case CANCELLED -> List.of(CANCELLED);
+        };
     }
 
     /** PAID, SHIPPED, DELIVERED. */
     public boolean countsAsRevenue() {
-        throw new UnsupportedOperationException("TODO Haidy");
+        return this == PAID || this == SHIPPED || this == DELIVERED;
     }
 
     /** NEW, PAID, SHIPPED. */
     public boolean isOpen() {
-        throw new UnsupportedOperationException("TODO Haidy");
+        return this == NEW || this == PAID || this == SHIPPED;
     }
 
     /** Trims and upper-cases raw; unknown -> IllegalArgumentException("Unknown status: " + raw.trim()). */
     public static OrderStatus parse(String raw) {
-        throw new UnsupportedOperationException("TODO Haidy");
+        if (raw == null) {
+            throw new IllegalArgumentException("Unknown status: null");
+        }
+        String trimmed = raw.trim();
+        try {
+            return valueOf(trimmed.toUpperCase(java.util.Locale.ROOT));
+        } catch (IllegalArgumentException exception) {
+            throw new IllegalArgumentException("Unknown status: " + trimmed);
+        }
     }
 }
